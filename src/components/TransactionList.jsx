@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { categories } from '../data/categories';
+import ConfirmModal from './ConfirmModal';
 
-function TransactionList({ transactions }) {
+function TransactionList({ transactions, onDelete }) {
   const [filterType, setFilterType] = useState("all");
   const [filterCategory, setFilterCategory] = useState("all");
+  const [pendingDeleteId, setPendingDeleteId] = useState(null);
 
   let filteredTransactions = transactions;
   if (filterType !== "all") {
@@ -12,6 +14,17 @@ function TransactionList({ transactions }) {
   if (filterCategory !== "all") {
     filteredTransactions = filteredTransactions.filter(t => t.category === filterCategory);
   }
+
+  const handleConfirmDelete = () => {
+    if (pendingDeleteId !== null) {
+      onDelete(pendingDeleteId);
+      setPendingDeleteId(null);
+    }
+  };
+
+  const handleCancelDelete = () => {
+    setPendingDeleteId(null);
+  };
 
   return (
     <div className="transactions">
@@ -37,6 +50,7 @@ function TransactionList({ transactions }) {
             <th>Description</th>
             <th>Category</th>
             <th>Amount</th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -48,10 +62,22 @@ function TransactionList({ transactions }) {
               <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
                 {t.type === "income" ? "+" : "-"}${t.amount}
               </td>
+              <td>
+                <button className="delete-btn" onClick={() => setPendingDeleteId(t.id)}>Delete</button>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
+
+      {pendingDeleteId !== null && (
+        <ConfirmModal
+          title="Delete Transaction"
+          message="Are you sure you want to delete this transaction?"
+          onConfirm={handleConfirmDelete}
+          onCancel={handleCancelDelete}
+        />
+      )}
     </div>
   );
 }
