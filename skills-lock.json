@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "skills": {
+    "frontend-design": {
+      "source": "opencodos/opencodos",
+      "sourceType": "github",
+      "computedHash": "d8ae08903866884ad5ca0e454389b07530d15cdc08d88217f47b7f3db505f061"
+    }
+  }
+}

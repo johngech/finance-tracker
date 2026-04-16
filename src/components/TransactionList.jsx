@@ -43,32 +43,42 @@ function TransactionList({ transactions, onDelete }) {
         </select>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Description</th>
-            <th>Category</th>
-            <th>Amount</th>
-            <th>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {filteredTransactions.map(t => (
-            <tr key={t.id}>
-              <td>{t.date}</td>
-              <td>{t.description}</td>
-              <td>{t.category}</td>
-              <td className={t.type === "income" ? "income-amount" : "expense-amount"}>
-                {t.type === "income" ? "+" : "-"}${t.amount}
-              </td>
-              <td>
-                <button className="delete-btn" onClick={() => setPendingDeleteId(t.id)}>Delete</button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {filteredTransactions.length === 0 ? (
+        <div className="empty-state">
+          <p>No transactions found</p>
+        </div>
+      ) : (
+        <div className="transaction-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {filteredTransactions.map(t => (
+                <tr key={t.id}>
+                  <td>{t.date}</td>
+                  <td>{t.description}</td>
+                  <td><span className={`type-badge ${t.type}`}>{t.type}</span></td>
+                  <td>{t.category}</td>
+                  <td className={`amount ${t.type}`}>
+                    {t.type === "income" ? "+" : "-"}${t.amount}
+                  </td>
+                  <td>
+                    <button className="delete-btn" onClick={() => setPendingDeleteId(t.id)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
 
       {pendingDeleteId !== null && (
         <ConfirmModal

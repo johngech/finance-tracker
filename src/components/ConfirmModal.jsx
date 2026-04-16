@@ -5,7 +5,7 @@ function ConfirmModal({ title, message, onConfirm, onCancel }) {
         <h3>{title}</h3>
         <p>{message}</p>
         <div className="modal-actions">
-          <button onClick={onCancel}>Cancel</button>
+          <button className="cancel-btn" onClick={onCancel}>Cancel</button>
           <button className="confirm-btn" onClick={onConfirm}>Delete</button>
         </div>
       </div>

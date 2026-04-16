@@ -1,3 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'IBM Plex Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --text-xs: 11px;
+  --text-sm: 13px;
+  --text-base: 15px;
+  --text-lg: 18px;
+  --text-xl: 24px;
+  --text-2xl: 32px;
+  --text-3xl: 40px;
+
+  --color-bg: #0d0f12;
+  --color-surface: #161a1f;
+  --color-surface-raised: #1e232b;
+  --color-surface-hover: #252a33;
+
+  --color-text: #f0f2f5;
+  --color-text-secondary: #8b929e;
+  --color-text-muted: #5c6370;
+
+  --color-accent: #00d4aa;
+  --color-accent-hover: #00f0c0;
+  --color-accent-muted: rgba(0, 212, 170, 0.12);
+
+  --color-income: #22c55e;
+  --color-income-muted: rgba(34, 197, 94, 0.15);
+  --color-expense: #f43f5e;
+  --color-expense-muted: rgba(244, 63, 94, 0.15);
+  --color-warning: #f59e0b;
+  --color-info: #3b82f6;
+
+  --color-border: #2a303b;
+  --color-border-subtle: #1e232b;
+
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,7 +56,42 @@
 }
 
 body {
-  font-family: Arial, sans-serif;
-  background-color: #ffffff;
-  color: #333;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  min-height: 100vh;
+  background-image: 
+    linear-gradient(rgba(42, 48, 59, 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(42, 48, 59, 0.3) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-bg);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-muted);
 }
