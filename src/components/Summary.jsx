@@ -1,13 +1,21 @@
 function Summary({ transactions }) {
   const totalIncome = transactions
     .filter(t => t.type === "income")
-    .reduce((sum, t) => sum + t.amount, 0);
+    .reduce((sum, t) => sum + Number(t.amount), 0);
 
   const totalExpenses = transactions
     .filter(t => t.type === "expense")
-    .reduce((sum, t) => sum + t.amount, 0);
+    .reduce((sum, t) => sum + Number(t.amount), 0);
 
   const balance = totalIncome - totalExpenses;
+
+  if (transactions.length === 0) {
+    return (
+      <div className="summary">
+        <p className="empty-message">No transactions yet</p>
+      </div>
+    );
+  }
 
   return (
     <div className="summary">

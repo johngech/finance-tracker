@@ -19,6 +19,13 @@ h1 {
   margin-bottom: 24px;
 }
 
+.summary .empty-message {
+  text-align: center;
+  color: #888;
+  padding: 20px;
+  width: 100%;
+}
+
 .summary-card {
   flex: 1;
   border: 1px solid #ddd;
