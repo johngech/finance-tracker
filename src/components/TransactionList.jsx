@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { categories } from '../data/categories';
+import { useState, useMemo } from 'react';
+import { categories, incomeCategories, expenseCategories } from '../data/categories';
 import ConfirmModal from './ConfirmModal';
 
 function TransactionList({ transactions, onDelete }) {
@@ -7,13 +7,18 @@ function TransactionList({ transactions, onDelete }) {
   const [filterCategory, setFilterCategory] = useState("all");
   const [pendingDeleteId, setPendingDeleteId] = useState(null);
 
-  let filteredTransactions = transactions;
-  if (filterType !== "all") {
-    filteredTransactions = filteredTransactions.filter(t => t.type === filterType);
-  }
-  if (filterCategory !== "all") {
-    filteredTransactions = filteredTransactions.filter(t => t.category === filterCategory);
-  }
+  const filteredTransactions = useMemo(() => {
+    return transactions.filter(t => {
+      const typeMatch = filterType === "all" || t.type === filterType;
+      const catMatch = filterCategory === "all" || t.category === filterCategory;
+      return typeMatch && catMatch;
+    });
+  }, [transactions, filterType, filterCategory]);
+
+  const handleFilterTypeChange = (e) => {
+    setFilterType(e.target.value);
+    setFilterCategory("all");
+  };
 
   const handleConfirmDelete = () => {
     if (pendingDeleteId !== null) {
@@ -26,18 +31,24 @@ function TransactionList({ transactions, onDelete }) {
     setPendingDeleteId(null);
   };
 
+  const availableCategories = filterType === "all"
+    ? categories
+    : filterType === "income" ? incomeCategories : expenseCategories;
+
   return (
     <div className="transactions">
       <h2>Transactions</h2>
       <div className="filters">
-        <select value={filterType} onChange={(e) => setFilterType(e.target.value)}>
+        <label htmlFor="filter-type">Type</label>
+        <select id="filter-type" value={filterType} onChange={handleFilterTypeChange}>
           <option value="all">All Types</option>
           <option value="income">Income</option>
           <option value="expense">Expense</option>
         </select>
-        <select value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
+        <label htmlFor="filter-category">Category</label>
+        <select id="filter-category" value={filterCategory} onChange={(e) => setFilterCategory(e.target.value)}>
           <option value="all">All Categories</option>
-          {categories.map(cat => (
+          {availableCategories.map(cat => (
             <option key={cat} value={cat}>{cat}</option>
           ))}
         </select>
@@ -86,6 +97,7 @@ function TransactionList({ transactions, onDelete }) {
           message="Are you sure you want to delete this transaction?"
           onConfirm={handleConfirmDelete}
           onCancel={handleCancelDelete}
+          confirmLabel="Delete"
         />
       )}
     </div>

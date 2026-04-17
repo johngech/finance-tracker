@@ -1,6 +1,8 @@
+import { useMemo } from 'react';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Rectangle, Cell } from 'recharts';
 
 const COLORS = ['#00d4aa', '#8b5cf6', '#f59e0b', '#ec4899', '#3b82f6', '#84cc16', '#f97316'];
+const getNextColor = (index) => COLORS[index % COLORS.length];
 
 const CustomBar = (props) => {
   const { x, y, width, height, fill } = props;
@@ -8,21 +10,23 @@ const CustomBar = (props) => {
 };
 
 function SpendingChart({ transactions }) {
-  const expenseData = transactions
-    .filter(t => t.type === "expense")
-    .reduce((acc, t) => {
-      const existing = acc.find(item => item.name === t.category);
-      if (existing) {
-        existing.value += Number(t.amount);
-      } else {
-        acc.push({ 
-          name: t.category, 
-          value: Number(t.amount),
-          fill: COLORS[acc.length % COLORS.length]
-        });
-      }
-      return acc;
-    }, []);
+  const expenseData = useMemo(() => {
+    return transactions
+      .filter(t => t.type === "expense")
+      .reduce((acc, t) => {
+        const existing = acc.find(item => item.name === t.category);
+        if (existing) {
+          existing.value += Number(t.amount);
+        } else {
+          acc.push({
+            name: t.category,
+            value: Number(t.amount),
+            fill: getNextColor(acc.length)
+          });
+        }
+        return acc;
+      }, []);
+  }, [transactions]);
 
   if (expenseData.length === 0) {
     return null;

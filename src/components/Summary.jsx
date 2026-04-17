@@ -1,11 +1,13 @@
 function Summary({ transactions }) {
-  const totalIncome = transactions
-    .filter(t => t.type === "income")
-    .reduce((sum, t) => sum + Number(t.amount), 0);
-
-  const totalExpenses = transactions
-    .filter(t => t.type === "expense")
-    .reduce((sum, t) => sum + Number(t.amount), 0);
+  const { totalIncome, totalExpenses } = transactions.reduce(
+    (acc, t) => {
+      const amount = Number(t.amount);
+      if (t.type === "income") acc.totalIncome += amount;
+      else acc.totalExpenses += amount;
+      return acc;
+    },
+    { totalIncome: 0, totalExpenses: 0 }
+  );
 
   const balance = totalIncome - totalExpenses;
 
